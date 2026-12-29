@@ -12,24 +12,30 @@ After excluding cancellations, missing customer IDs and nonpositive quantities o
 
 ![K-Means selection from two to ten clusters. Inertia declines throughout, while silhouette and Calinski–Harabasz peak at two. Dashed lines mark three clusters.](figures/model-selection.png)
 
-**Two clusters** gave the strongest separation by silhouette (0.433) and Calinski–Harabasz (4,370.5). The elbow plot shows diminishing reductions in inertia as more clusters are added.
+**Two clusters** gave the strongest separation by silhouette (0.4329) and Calinski–Harabasz (4,370.5). The elbow plot shows diminishing reductions in inertia as more clusters are added.
 
-**Three clusters** (dashed lines) scored lower on silhouette (0.337) but identified a middle audience of 1,696 customers. The two-cluster solution split these shoppers almost evenly between its groups (799 and 897). A separate repeat-purchase campaign for them is worth testing.
+**Three clusters** (dashed lines) scored lower on silhouette (0.3365) but identified a middle audience of 1,696 customers. The two-cluster solution split these shoppers almost evenly between its groups (799 and 897). A separate repeat-purchase campaign for them is worth testing.
+
+**Four clusters** improved silhouette to 0.3371, a gain of just 0.0006 over three. I chose three because each segment maps to a distinct campaign. A fourth segment would add operational work without a clear fourth intervention.
 
 ## How K-Means and DBSCAN group the same customers
 
-![Side-by-side PCA projections of three K-Means spending segments and DBSCAN groups with orange noise points at radius 0.5.](figures/cluster-comparison.png)
+![Side-by-side PCA projections of three K-Means spending segments and DBSCAN groups with magenta crosses for noise at radius 0.5.](figures/cluster-comparison.png)
 
-Each dot represents the same customer at the same position in both panels. The two principal components capture 93.9% of the variance. PCA is used only for display. **Orange means low spend on the left and noise on the right.** Many customers on the high-spend side of the plot fall outside DBSCAN’s dense groups.
+Each dot represents the same customer at the same position in both panels. The two principal components capture 93.9% of the variance. PCA is used only for display. On the right, magenta crosses mark noise and black diamonds mark a two-person cluster. Many customers on the high-spend side of the plot fall outside DBSCAN’s dense groups.
 
-With six samples required for a dense neighbourhood, a small change in radius substantially changes the result.
+### Why show a DBSCAN radius of 0.50?
+
+With six samples required for a dense neighbourhood, the sixth-neighbour distance reaches 0.50 near the 97th percentile. I tested seven radii from 0.35 to 0.65. Two large groups persisted from 0.45 through 0.55, so I used the midpoint to illustrate the outlier review. The table shows how sensitive that choice is.
 
 | Radius | Assigned group sizes | Unassigned | Coverage | Silhouette on assigned points |
 |---|---|---:|---:|---:|
-| 0.5 | 2,788 / 1,484 / 2 | 64 | 98.52% | 0.217 |
-| 0.6 | 4,297 | 41 | 99.05% | Undefined with one group |
+| 0.45 | 2,775 / 1,482 | 81 | 98.13% | 0.295 |
+| 0.50 | 2,788 / 1,484 / 2 | 64 | 98.52% | 0.217 |
+| 0.55 | 2,801 / 1,486 | 51 | 98.82% | 0.293 |
+| 0.60 | 4,297 | 41 | 99.05% | Undefined with one group |
 
-At radius 0.5, **45 of 64** unassigned customers fall in the high-spend K-Means segment. Review their order patterns before excluding them. A noise label alone cannot identify a wholesaler or a data error.
+The highest assigned-point silhouette occurred at 0.45, though the set of customers scored changes with the radius. At 0.50, **45 of 64** unassigned customers fall in the high-spend K-Means segment. Review their order patterns before excluding them. A noise label alone cannot identify a wholesaler or a data error.
 
 ## Three audiences to test
 
