@@ -35,6 +35,8 @@ With six samples required for a dense neighbourhood, the sixth-neighbour distanc
 | 0.55 | 2,801 / 1,486 | 51 | 98.82% | 0.293 |
 | 0.60 | 4,297 | 41 | 99.05% | Undefined with one group |
 
+The two large groups are one-time and repeat buyers. Invoice counts are whole numbers, so after scaling, customers with one invoice sit 0.594 away from those with two on the frequency axis. DBSCAN can't bridge that gap at 0.55 but does at 0.60, which is why the groups merge. The outlier finding is less sensitive: unassigned customers hold 29% to 33% of spend at radii from 0.45 to 0.55.
+
 The highest assigned-point silhouette occurred at 0.45, though the set of customers scored changes with the radius. At 0.50, **45 of 64** unassigned customers fall in the high-spend K-Means segment. Review their order patterns before excluding them. A noise label alone cannot identify a wholesaler or a data error.
 
 ## Three audiences to test
