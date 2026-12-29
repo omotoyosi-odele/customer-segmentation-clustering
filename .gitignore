@@ -1,0 +1,9 @@
+data/
+*.xlsx
+*.csv
+*.zip
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.env
+.DS_Store
